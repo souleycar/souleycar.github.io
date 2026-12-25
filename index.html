@@ -417,7 +417,7 @@ Prix total estimé : ${montant} €
 Merci de me confirmer la disponibilité.`;
 const donnees = {
   client: document.getElementById("name").value,
-telephone: phoneInput.value,
+telephone: phonePicker.getNumber(),
   vehicule: v.nom + " - " + v.couleur,
   boite: v.boite,
   livraison: document.getElementById("location").value,
