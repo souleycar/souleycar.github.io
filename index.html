@@ -398,7 +398,25 @@ Téléphone : ${document.getElementById("phone").value}
 Prix total estimé : ${montant} €
 
 Merci de me confirmer la disponibilité.`;
+const donnees = {
+  client: document.getElementById("name").value,
+  telephone: document.getElementById("phone").value,
+  vehicule: v.nom + " - " + v.couleur,
+  boite: v.boite,
+  livraison: document.getElementById("location").value,
+  depart: debut,
+  retour: fin,
+  jours: jours,
+  total: montant
+};
 
+fetch("https://script.google.com/macros/s/AKfycbx4lfeIpEJyiUgjEXNKdxN_OLscA8BP2KLlBMK3RL_ckKO64nHwgIR41f4nXpUGJUr0/exec", {
+  method: "POST",
+  mode: "no-cors",
+  body: new URLSearchParams({
+    data: JSON.stringify(donnees)
+  })
+});
   const numero="212612975903";
 
   window.open(
