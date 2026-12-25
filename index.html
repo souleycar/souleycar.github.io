@@ -593,54 +593,33 @@ let demandeEnCours = false;
 let demandeActive = null;
 let delaiConfirmation = null;
 
-window.addEventListener("message",function(event) {
-  const message = event.data;
+const uploadFrame = document.getElementById("souleyUploadFrame");
 
-  if (!message || message.source !== "souley-car-upload") return;
-  if (!demandeActive || message.requestId !== demandeActive.requestId) return;
+uploadFrame.addEventListener("load", function() {
+  if (!demandeActive) return;
 
   if (delaiConfirmation) {
     clearTimeout(delaiConfirmation);
     delaiConfirmation = null;
   }
 
-  const resultat = message.resultat;
   const bouton = document.querySelector(".submit");
+  const message = creerMessageWhatsApp(demandeActive.donnees);
 
   demandeEnCours = false;
   bouton.disabled = false;
   bouton.textContent = "Envoyer ma demande";
 
-  if (resultat && resultat.ok === true) {
-    const lienWhatsApp = "https://wa.me/" + NUMERO_WHATSAPP +
-      "?text=" + encodeURIComponent(demandeActive.message);
+  afficherStatut(
+    "Votre demande et vos documents ont bien été transmis. Votre réservation est en attente de confirmation par notre équipe.",
+    "success",
+    "https://wa.me/" + NUMERO_WHATSAPP + "?text=" + encodeURIComponent(message)
+  );
 
-    afficherStatut(
-      "Votre demande et vos documents ont bien été transmis. Votre réservation est en attente de confirmation par notre équipe.",
-      "success",
-      lienWhatsApp
-    );
-
-    document.getElementById("booking").reset();
-    phonePicker.setCountry("fr");
-    document.getElementById("end").min = "";
-    calculer();
-
-  } else {
-    const code = resultat && resultat.code ? resultat.code : "ERREUR";
-
-    const messages = {
-      "INDISPONIBLE":"Ce véhicule est déjà demandé ou réservé sur ces dates. Choisissez un autre véhicule ou modifiez vos dates.",
-      "DATES_INVALIDES":"Les dates sélectionnées ne sont pas valides.",
-      "VEHICULE_INVALIDE":"Le véhicule sélectionné n'a pas été reconnu.",
-      "DOCUMENT_MANQUANT":"Les deux documents sont obligatoires.",
-      "FORMAT_DOCUMENT_INVALIDE":"Un document possède un format non accepté.",
-      "DOCUMENT_TROP_LOURD":"Un document dépasse la limite de 2 Mo.",
-      "ERREUR":"Une erreur est survenue pendant l'enregistrement. Veuillez réessayer."
-    };
-
-    afficherStatut(messages[code] || messages.ERREUR,"error");
-  }
+  document.getElementById("booking").reset();
+  phonePicker.setCountry("fr");
+  document.getElementById("end").min = "";
+  calculer();
 
   demandeActive = null;
 });
@@ -725,10 +704,10 @@ document.getElementById("booking").addEventListener("submit",async function(e) {
     const requestId = "souley_" + Date.now() + "_" +
       Math.floor(Math.random()*1000000);
 
-    demandeActive = {
-      requestId:requestId,
-      message:message
-    };
+   demandeActive = {
+  requestId:requestId,
+  donnees:donnees
+};
 
     const envoi = document.createElement("form");
     envoi.method = "POST";
