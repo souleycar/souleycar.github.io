@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -110,7 +111,7 @@ h2{
 .car button:hover,.submit:hover{background:#edc77f}
 
 #reservation{background:#111}
-form{
+form.booking{
   max-width:650px;
   margin:auto;
   background:#1b1b1b;
@@ -131,6 +132,33 @@ input,select{
   border:1px solid #444;
   border-radius:4px;
   font-size:15px;
+}
+input[type="file"]{
+  padding:11px;
+  font-size:13px;
+}
+.file-help{
+  color:#999;
+  font-size:12px;
+  line-height:1.6;
+  margin-top:6px;
+}
+.document-section{
+  margin-top:25px;
+  padding:17px;
+  border:1px solid #51432b;
+  border-radius:6px;
+  background:#151515;
+}
+.document-section h3{
+  color:#d6ad62;
+  font-size:18px;
+  margin-bottom:8px;
+}
+.document-section p{
+  color:#aaa;
+  font-size:13px;
+  line-height:1.6;
 }
 .total{
   margin:22px 0;
@@ -205,7 +233,6 @@ footer{
 </style>
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css">
-
 </head>
 
 <body>
@@ -233,7 +260,7 @@ footer{
 <section id="reservation">
   <h2>Demande de réservation</h2>
 
-  <form id="booking">
+  <form class="booking" id="booking">
 
     <label>Choisissez votre véhicule</label>
     <select id="car" required>
@@ -264,6 +291,36 @@ footer{
     <label>Votre numéro WhatsApp</label>
     <input type="tel" id="phone" required>
 
+    <div class="document-section">
+      <h3>Documents obligatoires</h3>
+      <p>
+        Pour traiter votre demande de réservation, merci de joindre
+        une copie de votre passeport et de votre permis de conduire.
+      </p>
+
+      <label for="passeport">Votre passeport *</label>
+      <input
+        type="file"
+        id="passeport"
+        accept=".jpg,.jpeg,.png,.pdf"
+        required
+      >
+      <p class="file-help">
+        Formats acceptés : JPG, PNG ou PDF. Taille maximale : 2 Mo.
+      </p>
+
+      <label for="permis">Votre permis de conduire *</label>
+      <input
+        type="file"
+        id="permis"
+        accept=".jpg,.jpeg,.png,.pdf"
+        required
+      >
+      <p class="file-help">
+        Formats acceptés : JPG, PNG ou PDF. Taille maximale : 2 Mo.
+      </p>
+    </div>
+
     <div class="total">
       Total estimé : <span id="total">0 €</span>
     </div>
@@ -271,7 +328,6 @@ footer{
     <button class="submit" type="submit">Envoyer ma demande</button>
 
     <div id="reservation-status" class="reservation-status" role="status" aria-live="polite"></div>
-
   </form>
 </section>
 
@@ -290,57 +346,63 @@ footer{
   Casablanca • Marrakech • Rabat
 </footer>
 
+<iframe
+  name="souleyUploadFrame"
+  id="souleyUploadFrame"
+  style="display:none"
+></iframe>
+
 <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/intlTelInput.min.js"></script>
 
 <script>
 const voitures = [
   {
-    id: "SC01",
-    nom: "Peugeot 208 2026",
-    boite: "Manuelle",
-    couleur: "Noire",
-    prix: 25,
-    image: "208-noire.jpg"
+    id:"SC01",
+    nom:"Peugeot 208 2026",
+    boite:"Manuelle",
+    couleur:"Noire",
+    prix:25,
+    image:"208-noire.jpg"
   },
   {
-    id: "SC02",
-    nom: "Peugeot 208 2026",
-    boite: "Automatique",
-    couleur: "Blanche",
-    prix: 35,
-    image: "208-blanche.jpg"
+    id:"SC02",
+    nom:"Peugeot 208 2026",
+    boite:"Automatique",
+    couleur:"Blanche",
+    prix:35,
+    image:"208-blanche.jpg"
   },
   {
-    id: "SC03",
-    nom: "Peugeot 208 2026",
-    boite: "Automatique",
-    couleur: "Noire",
-    prix: 35,
-    image: "208-noire.jpg"
+    id:"SC03",
+    nom:"Peugeot 208 2026",
+    boite:"Automatique",
+    couleur:"Noire",
+    prix:35,
+    image:"208-noire.jpg"
   },
   {
-    id: "SC04",
-    nom: "Peugeot 208 2026",
-    boite: "Manuelle",
-    couleur: "Blanche",
-    prix: 25,
-    image: "208-blanche.jpg"
+    id:"SC04",
+    nom:"Peugeot 208 2026",
+    boite:"Manuelle",
+    couleur:"Blanche",
+    prix:25,
+    image:"208-blanche.jpg"
   },
   {
-    id: "SC05",
-    nom: "Peugeot 208 2026",
-    boite: "Manuelle",
-    couleur: "Grise",
-    prix: 25,
-    image: "208-grise.jpg"
+    id:"SC05",
+    nom:"Peugeot 208 2026",
+    boite:"Manuelle",
+    couleur:"Grise",
+    prix:25,
+    image:"208-grise.jpg"
   },
   {
-    id: "SC06",
-    nom: "Peugeot 208 2026",
-    boite: "Automatique",
-    couleur: "Noire",
-    prix: 35,
-    image: "208-noire.jpg"
+    id:"SC06",
+    nom:"Peugeot 208 2026",
+    boite:"Automatique",
+    couleur:"Noire",
+    prix:35,
+    image:"208-noire.jpg"
   }
 ];
 
@@ -348,12 +410,12 @@ const cars = document.getElementById("cars");
 const select = document.getElementById("car");
 const phoneInput = document.querySelector("#phone");
 
-const phonePicker = window.intlTelInput(phoneInput, {
-  initialCountry: "fr",
-  separateDialCode: true,
-  nationalMode: true,
-  preferredCountries: ["fr", "ma", "be", "ch"],
-  utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/utils.js"
+const phonePicker = window.intlTelInput(phoneInput,{
+  initialCountry:"fr",
+  separateDialCode:true,
+  nationalMode:true,
+  preferredCountries:["fr","ma","be","ch"],
+  utilsScript:"https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/utils.js"
 });
 
 function obtenirTelephoneInternational() {
@@ -366,20 +428,18 @@ function obtenirTelephoneInternational() {
   const pays = phonePicker.getSelectedCountryData();
   const indicatif = pays.dialCode;
 
-  let numero = phoneInput.value.replace(/\D/g, "");
+  let numero = phoneInput.value.replace(/\D/g,"");
 
   if (numero.startsWith("0")) {
     numero = numero.substring(1);
   }
 
-  if (!indicatif || !numero) {
-    return "";
-  }
+  if (!indicatif || !numero) return "";
 
   return "+" + indicatif + numero;
 }
 
-voitures.forEach((v, i) => {
+voitures.forEach((v,i) => {
   const nom = `${v.nom} - ${v.boite} - ${v.couleur}`;
 
   cars.innerHTML += `
@@ -415,7 +475,7 @@ function calculer() {
   if (i !== "" && debut && fin) {
     const d1 = new Date(debut + "T12:00:00");
     const d2 = new Date(fin + "T12:00:00");
-    const jours = Math.round((d2 - d1) / 86400000) + 1;
+    const jours = Math.round((d2-d1)/86400000)+1;
 
     if (jours > 0) {
       montant = jours * voitures[Number(i)].prix;
@@ -426,11 +486,11 @@ function calculer() {
   return montant;
 }
 
-["car", "start", "end"].forEach(id => {
-  document.getElementById(id).addEventListener("change", calculer);
+["car","start","end"].forEach(id => {
+  document.getElementById(id).addEventListener("change",calculer);
 });
 
-document.getElementById("start").addEventListener("change", () => {
+document.getElementById("start").addEventListener("change",() => {
   const debut = document.getElementById("start").value;
   const fin = document.getElementById("end");
 
@@ -446,76 +506,149 @@ document.getElementById("start").addEventListener("change", () => {
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx4lfeIpEJyiUgjEXNKdxN_OLscA8BP2KLlBMK3RL_ckKO64nHwgIR41f4nXpUGJUr0/exec";
 const NUMERO_WHATSAPP = "212612975903";
 
-function afficherStatut(message, type, lienWhatsApp) {
+function afficherStatut(message,type,lienWhatsApp) {
   const zone = document.getElementById("reservation-status");
+
   zone.className = "reservation-status " + (type || "");
-  zone.textContent = message;
+  zone.replaceChildren();
+  zone.appendChild(document.createTextNode(message));
 
   if (lienWhatsApp) {
     const lien = document.createElement("a");
+
     lien.href = lienWhatsApp;
     lien.target = "_blank";
     lien.rel = "noopener noreferrer";
     lien.className = "whatsapp-link";
     lien.textContent = "Continuer sur WhatsApp";
+
     zone.appendChild(document.createElement("br"));
     zone.appendChild(lien);
   }
 }
 
-function envoyerReservationJSONP(donnees, callback) {
-  const callbackName = "souleyReservation_" + Date.now() + "_" +
-    Math.floor(Math.random() * 1000000);
+function lireFichier(fichier) {
+  return new Promise((resolve,reject) => {
+    const lecteur = new FileReader();
 
-  const script = document.createElement("script");
-  let termine = false;
+    lecteur.onload = () => {
+      const resultat = String(lecteur.result || "");
+      const base64 = resultat.split(",")[1];
 
-  function nettoyer() {
-    clearTimeout(delai);
+      if (!base64) {
+        reject(new Error("Lecture du document impossible."));
+        return;
+      }
 
-    if (script.parentNode) {
-      script.parentNode.removeChild(script);
-    }
+      resolve({
+        nom:fichier.name,
+        type:fichier.type,
+        base64:base64
+      });
+    };
 
-    try {
-      delete window[callbackName];
-    } catch (erreur) {
-      window[callbackName] = undefined;
-    }
-  }
+    lecteur.onerror = () => reject(new Error("Impossible de lire le document."));
 
-  function terminer(resultat) {
-    if (termine) return;
-
-    termine = true;
-    nettoyer();
-    callback(resultat);
-  }
-
-  window[callbackName] = function(resultat) {
-    terminer(resultat || {ok:false, code:"ERREUR"});
-  };
-
-  script.onerror = function() {
-    terminer({ok:false, code:"CONNEXION"});
-  };
-
-  const delai = setTimeout(function() {
-    terminer({ok:false, code:"TIMEOUT"});
-  }, 20000);
-
-  const parametres = new URLSearchParams({
-    action: "reserve",
-    data: JSON.stringify(donnees),
-    callback: callbackName
+    lecteur.readAsDataURL(fichier);
   });
-
-  script.src = SCRIPT_URL + "?" + parametres.toString();
-  document.head.appendChild(script);
 }
 
-document.getElementById("booking").addEventListener("submit", function(e) {
+function verifierFichier(fichier,nom) {
+  if (!fichier) {
+    throw new Error("Veuillez joindre votre " + nom + ".");
+  }
+
+  const formats = [
+    "image/jpeg",
+    "image/png",
+    "application/pdf"
+  ];
+
+  if (!formats.includes(fichier.type)) {
+    throw new Error("Format invalide pour " + nom + ". Utilisez JPG, PNG ou PDF.");
+  }
+
+  if (fichier.size > 2*1024*1024) {
+    throw new Error("Votre " + nom + " dépasse la limite de 2 Mo.");
+  }
+}
+
+function creerMessageWhatsApp(donnees) {
+  return `Bonjour Souley Car, ma demande de réservation vient d'être envoyée depuis votre site.
+
+Véhicule : ${donnees.vehicule}
+Boîte : ${donnees.boite}
+Départ : ${donnees.depart}
+Retour : ${donnees.retour}
+Nombre de jours : ${donnees.jours}
+Lieu de livraison : ${donnees.livraison}
+Nom : ${donnees.client}
+Téléphone : ${donnees.telephone}
+Prix total estimé : ${donnees.total} €
+
+Merci de me confirmer ma demande.`;
+}
+
+let demandeEnCours = false;
+let demandeActive = null;
+let delaiConfirmation = null;
+
+window.addEventListener("message",function(event) {
+  const message = event.data;
+
+  if (!message || message.source !== "souley-car-upload") return;
+  if (!demandeActive || message.requestId !== demandeActive.requestId) return;
+
+  if (delaiConfirmation) {
+    clearTimeout(delaiConfirmation);
+    delaiConfirmation = null;
+  }
+
+  const resultat = message.resultat;
+  const bouton = document.querySelector(".submit");
+
+  demandeEnCours = false;
+  bouton.disabled = false;
+  bouton.textContent = "Envoyer ma demande";
+
+  if (resultat && resultat.ok === true) {
+    const lienWhatsApp = "https://wa.me/" + NUMERO_WHATSAPP +
+      "?text=" + encodeURIComponent(demandeActive.message);
+
+    afficherStatut(
+      "Votre demande et vos documents ont bien été transmis. Votre réservation est en attente de confirmation par notre équipe.",
+      "success",
+      lienWhatsApp
+    );
+
+    document.getElementById("booking").reset();
+    phonePicker.setCountry("fr");
+    document.getElementById("end").min = "";
+    calculer();
+
+  } else {
+    const code = resultat && resultat.code ? resultat.code : "ERREUR";
+
+    const messages = {
+      "INDISPONIBLE":"Ce véhicule est déjà demandé ou réservé sur ces dates. Choisissez un autre véhicule ou modifiez vos dates.",
+      "DATES_INVALIDES":"Les dates sélectionnées ne sont pas valides.",
+      "VEHICULE_INVALIDE":"Le véhicule sélectionné n'a pas été reconnu.",
+      "DOCUMENT_MANQUANT":"Les deux documents sont obligatoires.",
+      "FORMAT_DOCUMENT_INVALIDE":"Un document possède un format non accepté.",
+      "DOCUMENT_TROP_LOURD":"Un document dépasse la limite de 2 Mo.",
+      "ERREUR":"Une erreur est survenue pendant l'enregistrement. Veuillez réessayer."
+    };
+
+    afficherStatut(messages[code] || messages.ERREUR,"error");
+  }
+
+  demandeActive = null;
+});
+
+document.getElementById("booking").addEventListener("submit",async function(e) {
   e.preventDefault();
+
+  if (demandeEnCours) return;
 
   const formulaire = document.getElementById("booking");
   const bouton = formulaire.querySelector(".submit");
@@ -527,123 +660,129 @@ document.getElementById("booking").addEventListener("submit", function(e) {
   const nom = document.getElementById("name").value.trim();
   const telephone = obtenirTelephoneInternational();
 
-  if (i === "") {
-    afficherStatut("Veuillez choisir un véhicule.", "error");
-    return;
-  }
+  const fichierPasseport = document.getElementById("passeport").files[0];
+  const fichierPermis = document.getElementById("permis").files[0];
 
-  if (!debut || !fin || fin < debut) {
-    afficherStatut("Veuillez vérifier les dates de départ et de retour.", "error");
-    return;
-  }
+  try {
+    if (i === "") throw new Error("Veuillez choisir un véhicule.");
 
-  if (!lieu || !nom || !telephone) {
-    afficherStatut("Veuillez compléter tous les champs obligatoires, notamment votre numéro WhatsApp.", "error");
-    return;
-  }
+    if (!debut || !fin || fin < debut) {
+      throw new Error("Veuillez vérifier les dates de départ et de retour.");
+    }
 
-  const montant = calculer();
-  const v = voitures[Number(i)];
+    if (!lieu || !nom || !telephone) {
+      throw new Error("Veuillez compléter tous les champs obligatoires.");
+    }
 
-  const jours = Math.round(
-    (new Date(fin + "T12:00:00") - new Date(debut + "T12:00:00")) / 86400000
-  ) + 1;
+    verifierFichier(fichierPasseport,"passeport");
+    verifierFichier(fichierPermis,"permis");
 
-  if (!Number.isFinite(jours) || jours < 1 || montant <= 0) {
-    afficherStatut("Les dates sélectionnées ne sont pas valides.", "error");
-    return;
-  }
+    const montant = calculer();
+    const v = voitures[Number(i)];
 
-  const adresse = document.getElementById("address").value.trim();
+    const jours = Math.round(
+      (new Date(fin+"T12:00:00")-new Date(debut+"T12:00:00"))/86400000
+    )+1;
 
-  const message =
-`Bonjour Souley Car, ma demande de réservation vient d'être envoyée depuis votre site.
+    if (!Number.isFinite(jours) || jours < 1 || montant <= 0) {
+      throw new Error("Les dates sélectionnées ne sont pas valides.");
+    }
 
-Véhicule : ${v.nom}
-Boîte : ${v.boite}
-Couleur : ${v.couleur}
-Départ : ${debut}
-Retour : ${fin}
-Nombre de jours : ${jours}
-Lieu de livraison : ${lieu}
-Adresse précise : ${adresse || "À communiquer"}
-Nom : ${nom}
-Téléphone : ${telephone}
-Prix total estimé : ${montant} €
+    demandeEnCours = true;
+    bouton.disabled = true;
+    bouton.textContent = "Préparation des documents...";
 
-Merci de me confirmer ma demande.`;
+    afficherStatut(
+      "Lecture de vos documents. Merci de patienter...",
+      "pending"
+    );
 
-  const donnees = {
-    client: nom,
-    telephone: telephone,
-    idVehicule: v.id,
-    vehicule: v.nom + " - " + v.couleur,
-    boite: v.boite,
-    livraison: lieu + (adresse ? " — " + adresse : ""),
-    depart: debut,
-    retour: fin,
-    jours: jours,
-    total: montant
-  };
+    const [passeport,permis] = await Promise.all([
+      lireFichier(fichierPasseport),
+      lireFichier(fichierPermis)
+    ]);
 
-  bouton.disabled = true;
-  bouton.textContent = "Vérification de la disponibilité…";
+    const adresse = document.getElementById("address").value.trim();
 
-  afficherStatut(
-    "Nous vérifions la disponibilité du véhicule. Merci de patienter…",
-    "pending"
-  );
+    const donnees = {
+      client:nom,
+      telephone:telephone,
+      idVehicule:v.id,
+      vehicule:v.nom+" - "+v.couleur,
+      boite:v.boite,
+      livraison:lieu+(adresse ? " — "+adresse : ""),
+      depart:debut,
+      retour:fin,
+      jours:jours,
+      total:montant,
+      documents:{
+        passeport:passeport,
+        permis:permis
+      }
+    };
 
-  envoyerReservationJSONP(donnees, function(resultat) {
+    const message = creerMessageWhatsApp(donnees);
+    const requestId = "souley_" + Date.now() + "_" +
+      Math.floor(Math.random()*1000000);
+
+    demandeActive = {
+      requestId:requestId,
+      message:message
+    };
+
+    const envoi = document.createElement("form");
+    envoi.method = "POST";
+    envoi.action = SCRIPT_URL;
+    envoi.target = "souleyUploadFrame";
+    envoi.style.display = "none";
+
+    const champData = document.createElement("input");
+    champData.type = "hidden";
+    champData.name = "data";
+    champData.value = JSON.stringify(donnees);
+
+    const champRequest = document.createElement("input");
+    champRequest.type = "hidden";
+    champRequest.name = "requestId";
+    champRequest.value = requestId;
+
+    envoi.appendChild(champData);
+    envoi.appendChild(champRequest);
+
+    document.body.appendChild(envoi);
+
+    bouton.textContent = "Envoi des documents...";
+
+    afficherStatut(
+      "Transmission de votre demande et de vos documents. Merci de patienter...",
+      "pending"
+    );
+
+    envoi.submit();
+    envoi.remove();
+
+    delaiConfirmation = setTimeout(() => {
+      if (demandeActive && demandeActive.requestId === requestId) {
+        demandeEnCours = false;
+        demandeActive = null;
+
+        bouton.disabled = false;
+        bouton.textContent = "Envoyer ma demande";
+
+        afficherStatut(
+          "Le serveur n'a pas confirmé la réception. Vérifiez auprès de Souley Car avant de renvoyer votre demande.",
+          "error"
+        );
+      }
+    },45000);
+
+  } catch(erreur) {
+    demandeEnCours = false;
     bouton.disabled = false;
     bouton.textContent = "Envoyer ma demande";
 
-    if (resultat && resultat.ok === true) {
-      const lienWhatsApp = "https://wa.me/" + NUMERO_WHATSAPP +
-        "?text=" + encodeURIComponent(message);
-
-      afficherStatut(
-        "Votre demande a bien été enregistrée et est en attente de confirmation par notre équipe.",
-        "success",
-        lienWhatsApp
-      );
-
-      return;
-    }
-
-    const code = resultat && resultat.code ? resultat.code : "ERREUR";
-
-    if (code === "INDISPONIBLE") {
-      afficherStatut(
-        "Désolé, ce véhicule est déjà demandé ou réservé sur ces dates. Choisissez un autre véhicule ou modifiez vos dates.",
-        "error"
-      );
-
-    } else if (code === "DATES_INVALIDES") {
-      afficherStatut(
-        "Les dates transmises ne sont pas valides. Vérifiez votre sélection puis réessayez.",
-        "error"
-      );
-
-    } else if (code === "VEHICULE_INVALIDE") {
-      afficherStatut(
-        "Le véhicule sélectionné n'a pas été reconnu. Actualisez la page puis réessayez.",
-        "error"
-      );
-
-    } else if (code === "TIMEOUT" || code === "CONNEXION") {
-      afficherStatut(
-        "La vérification n'a pas abouti. Par sécurité, aucune ouverture WhatsApp n'a été lancée. Actualisez la page et vérifiez auprès de Souley Car avant de renvoyer une demande.",
-        "error"
-      );
-
-    } else {
-      afficherStatut(
-        "Une erreur est survenue pendant l'enregistrement. Votre demande n'a pas pu être confirmée. Veuillez réessayer dans quelques instants.",
-        "error"
-      );
-    }
-  });
+    afficherStatut(erreur.message || "Une erreur est survenue.","error");
+  }
 });
 </script>
 
