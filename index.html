@@ -396,6 +396,9 @@ document.getElementById("booking").addEventListener("submit",e=>{
     (new Date(fin+"T12:00:00")-new Date(debut+"T12:00:00"))/86400000
   )+1;
 
+  console.log("Téléphone saisi :", phoneInput.value);
+console.log("Téléphone international :", phonePicker.getNumber());
+  
   const message=
 `Bonjour Souley Car, je souhaite faire une demande de réservation.
 
