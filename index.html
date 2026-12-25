@@ -300,13 +300,14 @@ const select=document.getElementById("car");
 const phoneInput = document.querySelector("#phone");
 
 const phonePicker = window.intlTelInput(phoneInput, {
-  console.log("NUMÉRO RÉCUPÉRÉ :", phonePicker.getNumber());
   initialCountry: "fr",
   separateDialCode: true,
   nationalMode: true,
   preferredCountries: ["fr", "ma", "be", "ch"],
   utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/utils.js"
 });
+
+console.log("NUMÉRO RÉCUPÉRÉ :", phonePicker.getNumber());
 voitures.forEach((v,i)=>{
   const nom=`${v.nom} - ${v.boite} - ${v.couleur}`;
 
