@@ -306,6 +306,28 @@ const phonePicker = window.intlTelInput(phoneInput, {
   preferredCountries: ["fr", "ma", "be", "ch"],
   utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/utils.js"
 });
+  function obtenirTelephoneInternational() {
+  const numeroInternational = phonePicker.getNumber();
+
+  if (numeroInternational && numeroInternational.startsWith("+")) {
+    return numeroInternational;
+  }
+
+  const pays = phonePicker.getSelectedCountryData();
+  const indicatif = pays.dialCode;
+
+  let numero = phoneInput.value.replace(/\D/g, "");
+
+  if (numero.startsWith("0")) {
+    numero = numero.substring(1);
+  }
+
+  if (!indicatif || !numero) {
+    return "";
+  }
+
+  return "+" + indicatif + numero;
+}
 
 
 voitures.forEach((v,i)=>{
@@ -411,13 +433,13 @@ Nombre de jours : ${jours}
 Lieu de livraison : ${document.getElementById("location").value}
 Adresse précise : ${document.getElementById("address").value || "À communiquer"}
 Nom : ${document.getElementById("name").value}
-Téléphone : ${phonePicker.getNumber()}
+Téléphone : ${obtenirTelephoneInternational()}
 Prix total estimé : ${montant} €
 
 Merci de me confirmer la disponibilité.`;
 const donnees = {
   client: document.getElementById("name").value,
-  telephone: phonePicker.getNumber(),
+  telephone: obtenirTelephoneInternational(),
   vehicule: v.nom + " - " + v.couleur,
   boite: v.boite,
   livraison: document.getElementById("location").value,
