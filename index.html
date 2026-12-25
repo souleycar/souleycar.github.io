@@ -164,6 +164,10 @@ footer{
   .car-image{height:190px}
 }
 </style>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css">
+<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/intlTelInput.min.js"></script>
+  
 </head>
 
 <body>
@@ -219,9 +223,9 @@ footer{
     <label>Votre nom et prénom</label>
     <input type="text" id="name" placeholder="Nom et prénom" required>
 
-    <label>Votre numéro WhatsApp</label>
-    <input type="tel" id="phone" placeholder="+33..." required>
-
+   <label>Votre numéro WhatsApp</label>
+<input type="tel" id="phone" required>
+    
     <div class="total">
       Total estimé : <span id="total">0 €</span>
     </div>
@@ -293,7 +297,15 @@ const voitures = [
 
 const cars=document.getElementById("cars");
 const select=document.getElementById("car");
+const phoneInput = document.querySelector("#phone");
 
+const phonePicker = window.intlTelInput(phoneInput, {
+  initialCountry: "fr",
+  separateDialCode: true,
+  nationalMode: true,
+  preferredCountries: ["fr", "ma", "be", "ch"],
+  utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/utils.js"
+});
 voitures.forEach((v,i)=>{
   const nom=`${v.nom} - ${v.boite} - ${v.couleur}`;
 
@@ -394,13 +406,13 @@ Nombre de jours : ${jours}
 Lieu de livraison : ${document.getElementById("location").value}
 Adresse précise : ${document.getElementById("address").value || "À communiquer"}
 Nom : ${document.getElementById("name").value}
-Téléphone : ${document.getElementById("phone").value}
+Téléphone : ${phonePicker.getNumber()}
 Prix total estimé : ${montant} €
 
 Merci de me confirmer la disponibilité.`;
 const donnees = {
   client: document.getElementById("name").value,
-  telephone: document.getElementById("phone").value,
+ telephone: phonePicker.getNumber(),
   vehicule: v.nom + " - " + v.couleur,
   boite: v.boite,
   livraison: document.getElementById("location").value,
