@@ -3,203 +3,160 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Souley Car, location de Peugeot 208 au Maroc. Demandez votre réservation à Casablanca, Marrakech et Rabat.">
 <title>Souley Car | Location de voitures au Maroc</title>
-
 <style>
+:root{--gold:#d6ad62;--black:#090909;--panel:#171717;--muted:#b8b8b8}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#090909;color:#fff}
-header{padding:25px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292929}
-.logo{font-family:Georgia,serif;font-size:30px;color:#d6ad62;letter-spacing:2px}
-header a,.btn{color:#090909;background:#d6ad62;padding:12px 20px;text-decoration:none;border-radius:4px;font-weight:bold}
-.hero{text-align:center;padding:90px 20px;background:linear-gradient(135deg,#171717,#080808)}
-.hero h1{font-family:Georgia,serif;font-size:clamp(35px,6vw,65px);color:#d6ad62;margin-bottom:18px}
-.hero p{color:#ccc;font-size:17px;line-height:1.7}
-section{padding:65px 7%}
-h2{text-align:center;font-family:Georgia,serif;color:#d6ad62;font-size:32px;margin-bottom:35px}
-.cars{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
-.car{background:#171717;border:1px solid #333;border-radius:8px;overflow:hidden}
-.car-image{height:155px;background:linear-gradient(135deg,#303030,#101010);display:flex;align-items:center;justify-content:center;color:#d6ad62;font-size:22px;font-family:Georgia,serif}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:var(--black);color:#fff}
+header{position:sticky;top:0;z-index:20;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;background:#090909f2;border-bottom:1px solid #302719}
+.logo{font-family:Georgia,serif;font-size:27px;color:var(--gold);letter-spacing:2px}
+nav{display:flex;gap:24px}
+nav a{color:#fff;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--gold)}
+.hero{min-height:clamp(360px,55vw,650px);background-image:url('banniere-souley-car.png');background-position:center;background-size:cover;background-repeat:no-repeat}
+section{padding:72px 7%}
+.section-heading{text-align:center;margin-bottom:38px}
+.section-heading small{color:var(--gold);letter-spacing:3px;text-transform:uppercase}
+h2{font:normal 36px Georgia,serif;color:var(--gold);margin-top:12px}
+.section-heading p{color:var(--muted);margin-top:12px;line-height:1.6}
+.cars{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:22px}
+.car{background:var(--panel);border:1px solid #39332a;border-radius:7px;overflow:hidden;transition:transform .2s,border-color .2s}
+.car:hover{transform:translateY(-4px);border-color:var(--gold)}
+.car img{width:100%;height:190px;object-fit:cover;display:block;background:#222}
 .car-info{padding:20px}
-.car h3{font-size:19px;margin-bottom:9px}
-.car p{color:#aaa;margin:7px 0}
-.price{color:#d6ad62;font-size:23px;font-weight:bold;margin:15px 0}
-.car button,.submit{width:100%;padding:13px;background:#d6ad62;color:#090909;border:0;border-radius:4px;font-weight:bold;cursor:pointer}
+.car h3{font:normal 21px Georgia,serif;margin-bottom:10px}
+.car p{color:var(--muted);font-size:14px;margin:7px 0}
+.price{color:var(--gold);font-size:23px;font-weight:bold;margin:16px 0}
+.price small{font-size:12px;color:#aaa;font-weight:normal}
+button,.btn{display:inline-block;background:var(--gold);color:#090909;padding:13px 18px;border:0;border-radius:3px;font-weight:bold;text-decoration:none;cursor:pointer}
+.car button{width:100%}
 #reservation{background:#111}
-form{max-width:650px;margin:auto;background:#1b1b1b;padding:25px;border:1px solid #383838;border-radius:8px}
-label{display:block;margin:16px 0 7px;color:#ddd}
-input,select{width:100%;padding:13px;background:#090909;color:white;border:1px solid #444;border-radius:4px}
-.total{margin:22px 0;padding:18px;border:1px solid #d6ad62;color:#d6ad62;font-size:22px;text-align:center}
-.submit{font-size:16px}
-.info{text-align:center;color:#aaa;line-height:1.8}
-footer{text-align:center;padding:30px;color:#888;border-top:1px solid #292929}
+form{max-width:700px;margin:auto;background:var(--panel);padding:28px;border:1px solid #39332a;border-radius:7px}
+label{display:block;margin:16px 0 7px;color:#ddd;font-size:14px}
+input,select,textarea{width:100%;padding:13px;background:#090909;color:#fff;border:1px solid #484848;border-radius:3px;font:inherit}
+input:focus,select:focus,textarea:focus{outline:1px solid var(--gold)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.total{margin:22px 0;padding:18px;border:1px solid var(--gold);color:var(--gold);text-align:center}
+.total strong{display:block;font-size:27px;margin-top:8px}
+.notice{color:#aaa;font-size:12px;line-height:1.6;margin:14px 0}
+.submit{width:100%;font-size:15px;margin-top:8px}
+.about{text-align:center;max-width:760px;margin:auto;color:var(--muted);line-height:1.9}
+footer{text-align:center;padding:32px 15px;color:#999;border-top:1px solid #292929;font-size:13px}
+footer strong{color:var(--gold);letter-spacing:2px}
+@media(max-width:650px){header{padding:15px 5%;flex-wrap:wrap;gap:14px}.logo{font-size:23px}nav{gap:14px;flex-wrap:wrap}nav a{font-size:12px}.hero{min-height:300px;background-position:center}section{padding:55px 6%}.fields{grid-template-columns:1fr}h2{font-size:30px}}
 </style>
 </head>
-
 <body>
-
 <header>
   <div class="logo">SOULEY CAR</div>
-  <a href="#reservation">Réserver</a>
+  <nav>
+    <a href="#vehicules">Nos véhicules</a>
+    <a href="#reservation">Réserver</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
-<div class="hero">
-  <h1>Votre liberté commence ici.</h1>
-  <p>Découvrez le Maroc au volant de votre voiture.<br>
-  Location de véhicules à Casablanca et partout au Maroc.</p>
-</div>
+<!-- La bannière contient déjà le logo et la phrase d'accroche. -->
+<div class="hero" role="img" aria-label="Trois Peugeot 208 Souley Car sur la corniche de Casablanca"></div>
 
 <section id="vehicules">
-  <h2>Nos véhicules</h2>
+  <div class="section-heading">
+    <small>Notre flotte</small>
+    <h2>Nos véhicules</h2>
+    <p>Choisissez la Peugeot 208 qui accompagnera votre séjour au Maroc.</p>
+  </div>
   <div class="cars" id="cars"></div>
 </section>
 
 <section id="reservation">
-  <h2>Demande de réservation</h2>
-
+  <div class="section-heading">
+    <small>Votre séjour commence ici</small>
+    <h2>Demande de réservation</h2>
+    <p>Envoyez-nous vos dates et vos informations. Notre équipe vérifiera la disponibilité avant toute confirmation.</p>
+  </div>
   <form id="booking">
-    <label>Choisissez votre véhicule</label>
-    <select id="car" required>
-      <option value="">Sélectionnez une voiture</option>
-    </select>
-
-    <label>Date de départ</label>
-    <input type="date" id="start" required>
-
-    <label>Date de retour</label>
-    <input type="date" id="end" required>
-
-    <label>Lieu de livraison</label>
-    <select id="location" required>
-      <option value="">Choisissez un lieu</option>
-      <option>Aéroport</option>
-      <option>Hôtel</option>
-      <option>Centre-ville</option>
-      <option>Autre adresse</option>
-    </select>
-
-    <label>Votre nom et prénom</label>
-    <input type="text" id="name" placeholder="Nom et prénom" required>
-
-    <label>Votre numéro WhatsApp</label>
-    <input type="tel" id="phone" placeholder="+33..." required>
-
-    <div class="total">
-      Total estimé : <span id="total">0 €</span>
+    <label for="car">Véhicule souhaité</label>
+    <select id="car" required><option value="">Sélectionnez une voiture</option></select>
+    <div class="fields">
+      <div><label for="start">Date de départ</label><input type="date" id="start" required></div>
+      <div><label for="end">Date de retour</label><input type="date" id="end" required></div>
     </div>
-
-    <button class="submit" type="submit">Envoyer ma demande</button>
+    <div class="fields">
+      <div><label for="name">Nom et prénom</label><input id="name" type="text" placeholder="Votre nom" required></div>
+      <div><label for="phone">Votre téléphone</label><input id="phone" type="tel" placeholder="+33... / +212..." required></div>
+    </div>
+    <label for="city">Ville</label>
+    <select id="city" required>
+      <option value="">Choisissez une ville</option>
+      <option>Casablanca</option><option>Marrakech</option><option>Rabat</option><option>Autre (à préciser)</option>
+    </select>
+    <label for="delivery">Lieu de livraison souhaité</label>
+    <select id="delivery" required>
+      <option value="">Choisissez un lieu</option>
+      <option>Aéroport</option><option>Hôtel</option><option>Centre-ville</option><option>Autre adresse</option>
+    </select>
+    <label for="address">Adresse ou précisions (facultatif)</label>
+    <textarea id="address" rows="2" placeholder="Vous pourrez aussi nous envoyer l'adresse exacte sur WhatsApp."></textarea>
+    <div class="total">Estimation du prix total<strong id="total">— €</strong><p class="notice" id="days">Choisissez un véhicule et vos dates pour calculer le prix.</p></div>
+    <p class="notice">Cette demande n'est pas une réservation confirmée. La disponibilité sera vérifiée par Souley Car, qui vous contactera pour confirmer.</p>
+    <button class="submit" type="submit">Envoyer ma demande sur WhatsApp</button>
   </form>
 </section>
 
-<section>
-  <h2>Pourquoi choisir Souley Car ?</h2>
-  <p class="info">
-    Des véhicules récents et soigneusement entretenus.<br>
-    Un service simple, pratique et personnalisé.<br>
-    Votre réservation est soumise à confirmation par notre équipe.
-  </p>
+<section id="contact">
+  <div class="section-heading"><small>À votre service</small><h2>Souley Car</h2></div>
+  <p class="about">Votre partenaire pour la location de voitures au Maroc. Un service simple et personnalisé pour profiter pleinement de votre séjour.<br><br><strong>Casablanca · Marrakech · Rabat</strong></p>
 </section>
 
-<footer>
-  SOULEY CAR © 2026 — Location de voitures au Maroc
-</footer>
+<footer><strong>SOULEY CAR</strong><br><br>Location de voitures au Maroc<br>© 2026 Souley Car — Tous droits réservés</footer>
 
 <script>
-const voitures = [
-  {nom:"Peugeot 208 2026",boite:"Manuelle",couleur:"Noir",prix:25},
-  {nom:"Peugeot 208 2026",boite:"Automatique",couleur:"Blanche",prix:35},
-  {nom:"Peugeot 208 2026",boite:"Automatique",couleur:"Noir",prix:35},
-  {nom:"Peugeot 208 2026",boite:"Manuelle",couleur:"Blanche",prix:25},
-  {nom:"Peugeot 208 2026",boite:"Manuelle",couleur:"Grise",prix:25},
-  {nom:"Peugeot 208 2026",boite:"Automatique",couleur:"Noir",prix:35}
+const voitures=[
+ {nom:"Peugeot 208 2026",boite:"Manuelle",couleur:"Noire",prix:25,image:"208-noire.jpg"},
+ {nom:"Peugeot 208 2026",boite:"Automatique",couleur:"Blanche",prix:35,image:"208-blanche.jpg"},
+ {nom:"Peugeot 208 2026",boite:"Automatique",couleur:"Noire",prix:35,image:"208-noire.jpg"},
+ {nom:"Peugeot 208 2026",boite:"Manuelle",couleur:"Blanche",prix:25,image:"208-blanche.jpg"},
+ {nom:"Peugeot 208 2026",boite:"Manuelle",couleur:"Grise",prix:25,image:"208-grise.jpg"},
+ {nom:"Peugeot 208 2026",boite:"Automatique",couleur:"Noire",prix:35,image:"208-noire.jpg"}
 ];
-
-const cars = document.getElementById("cars");
-const select = document.getElementById("car");
-
+const cars=document.getElementById("cars");
+const select=document.getElementById("car");
 voitures.forEach((v,i)=>{
-  const nom = `${v.nom} - ${v.boite} - ${v.couleur}`;
-  cars.innerHTML += `
-    <div class="car">
-      <div class="car-image">SOULEY CAR</div>
-      <div class="car-info">
-        <h3>${v.nom}</h3>
-        <p>Boîte ${v.boite}</p>
-        <p>Couleur : ${v.couleur}</p>
-        <div class="price">${v.prix} € / jour</div>
-        <button type="button" onclick="choisir(${i})">Réserver ce véhicule</button>
-      </div>
-    </div>`;
-  select.innerHTML += `<option value="${i}">${nom}</option>`;
+ const nom=`${v.nom} - ${v.boite} - ${v.couleur}`;
+ cars.insertAdjacentHTML("beforeend",`<article class="car">
+  <img src="${v.image}" alt="${nom}" loading="lazy">
+  <div class="car-info"><h3>${v.nom}</h3><p>Boîte ${v.boite}</p><p>Couleur : ${v.couleur}</p>
+  <div class="price">${v.prix} € <small>/ jour</small></div>
+  <button type="button" onclick="choisir(${i})">Réserver ce véhicule</button></div></article>`);
+ select.insertAdjacentHTML("beforeend",`<option value="${i}">${nom} — ${v.prix} €/jour</option>`);
 });
-
-function choisir(i){
-  select.value=i;
-  document.getElementById("reservation").scrollIntoView({behavior:"smooth"});
-  calculer();
-}
-
+function choisir(i){select.value=i;document.getElementById("reservation").scrollIntoView({behavior:"smooth"});calculer();}
 function calculer(){
-  const i=select.value;
-  const debut=document.getElementById("start").value;
-  const fin=document.getElementById("end").value;
-  let montant=0;
-
-  if(i!=="" && debut && fin){
-    const d1=new Date(debut+"T12:00:00");
-    const d2=new Date(fin+"T12:00:00");
-    const jours=Math.round((d2-d1)/86400000)+1;
-    if(jours>0) montant=jours*voitures[i].prix;
-  }
-
-  document.getElementById("total").textContent=montant+" €";
-  return montant;
+ const i=select.value,debut=document.getElementById("start").value,fin=document.getElementById("end").value;
+ const total=document.getElementById("total"),daysText=document.getElementById("days");
+ if(i===""||!debut||!fin){total.textContent="— €";daysText.textContent="Choisissez un véhicule et vos dates pour calculer le prix.";return null;}
+ const d1=new Date(debut+"T12:00:00"),d2=new Date(fin+"T12:00:00");
+ const jours=Math.round((d2-d1)/86400000)+1;
+ if(jours<1){total.textContent="Dates invalides";daysText.textContent="La date de retour doit être le même jour ou après le départ.";return null;}
+ const montant=jours*voitures[Number(i)].prix;
+ total.textContent=montant+" €";daysText.textContent=`${jours} jour(s) × ${voitures[Number(i)].prix} € / jour`;
+ return {jours,montant};
 }
-
-["car","start","end"].forEach(id=>{
-  document.getElementById(id).addEventListener("change",calculer);
-});
-
-document.getElementById("start").addEventListener("change",()=>{
-  document.getElementById("end").min=document.getElementById("start").value;
-});
-
+["car","start","end"].forEach(id=>document.getElementById(id).addEventListener("change",calculer));
+document.getElementById("start").addEventListener("change",()=>{document.getElementById("end").min=document.getElementById("start").value;});
 document.getElementById("booking").addEventListener("submit",e=>{
-  e.preventDefault();
-
-  const i=select.value;
-  const montant=calculer();
-  const debut=document.getElementById("start").value;
-  const fin=document.getElementById("end").value;
-
-  if(new Date(fin)<new Date(debut)){
-    alert("La date de retour doit être après la date de départ.");
-    return;
-  }
-
-  const v=voitures[i];
-  const jours=Math.round((new Date(fin+"T12:00:00")-new Date(debut+"T12:00:00"))/86400000)+1;
-
-  const message=
-`Bonjour Souley Car, je souhaite faire une demande de réservation.
-
-Véhicule : ${v.nom}
-Boîte : ${v.boite}
-Couleur : ${v.couleur}
-Départ : ${debut}
-Retour : ${fin}
-Nombre de jours : ${jours}
-Lieu de livraison : ${document.getElementById("location").value}
-Nom : ${document.getElementById("name").value}
-Téléphone : ${document.getElementById("phone").value}
-Prix total estimé : ${montant} €
-
-Merci de me confirmer la disponibilité.`;
-
-  const numero="212600000000";
-  window.open("https://wa.me/"+numero+"?text="+encodeURIComponent(message),"_blank");
+ e.preventDefault();
+ const i=select.value,result=calculer();
+ if(i===""||!result){alert("Vérifiez le véhicule et les dates.");return;}
+ const debut=document.getElementById("start").value,fin=document.getElementById("end").value;
+ const v=voitures[Number(i)];
+ const message=`Bonjour Souley Car, je souhaite faire une demande de réservation.\n\nVéhicule : ${v.nom}\nBoîte : ${v.boite}\nCouleur : ${v.couleur}\nDépart : ${debut}\nRetour : ${fin}\nDurée : ${result.jours} jour(s)\nEstimation : ${result.montant} €\nNom : ${document.getElementById("name").value}\nTéléphone : ${document.getElementById("phone").value}\nVille : ${document.getElementById("city").value}\nLieu souhaité : ${document.getElementById("delivery").value}\nAdresse / précisions : ${document.getElementById("address").value}\n\nMerci de me confirmer la disponibilité.`;
+ const numero="REMPLACER_PAR_NUMERO_WHATSAPP";
+ if(!/^\d{10,15}$/.test(numero)){alert("Le numéro WhatsApp de Souley Car doit encore être ajouté au site. Contacte-nous pour finaliser ce réglage.");return;}
+ window.open("https://wa.me/"+numero+"?text="+encodeURIComponent(message),"_blank");
 });
 </script>
-
 </body>
 </html>
