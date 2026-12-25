@@ -300,6 +300,7 @@ const select=document.getElementById("car");
 const phoneInput = document.querySelector("#phone");
 
 const phonePicker = window.intlTelInput(phoneInput, {
+  console.log("NUMÉRO RÉCUPÉRÉ :", phonePicker.getNumber());
   initialCountry: "fr",
   separateDialCode: true,
   nationalMode: true,
